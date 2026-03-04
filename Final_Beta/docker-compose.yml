@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/SnookerManagement.db
+      - ASPNETCORE_ENVIRONMENT=Production
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - sqlite-data:/app/data
+
+  frontend:
+    build:
+      context: ./snooker-frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=/api
+    restart: always
+    ports:
+      - "8090:80"
+    depends_on:
+      - backend
+
+volumes:
+  sqlite-data:
